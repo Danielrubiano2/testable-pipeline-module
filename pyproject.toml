@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scheduled-sales"
+version = "0.1.0"
+description = "A scheduler-ready PySpark sales summary job"
+requires-python = ">=3.10,<3.13"
+dependencies = ["pyspark>=3.5,<4"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+scheduled-sales = "scheduled_sales.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
